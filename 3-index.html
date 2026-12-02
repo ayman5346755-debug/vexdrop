@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vexdrop | تحميل التطبيق</title>
+<meta name="description" content="تطبيق خفيف لتحميل الفيديوهات وحفظها على هاتفك، مجاني.">
+<meta property="og:title" content="Vexdrop، حمّل ما تحب بضغطة">
+<meta property="og:description" content="تطبيق خفيف لتحميل الفيديوهات وحفظها على هاتفك، مجاني.">
+<meta property="og:image" content="hero.png">
+<style>
+:root{--ds-page:#f4efec;--ds-ink:#251f21;--ds-ink-2:#6b6264;--ds-teal:#3f7d6e;--ds-hairline:#ddd5d1}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--ds-page);color:var(--ds-ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",system-ui,sans-serif;line-height:1.7}
+main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.3;margin:20px 0 6px}
+.fact{color:var(--ds-teal);font-weight:600;margin:0}
+.intro{color:var(--ds-ink-2);margin:6px 0 0}
+h2{font-size:18px;margin:28px 0 10px}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--ds-hairline)}
+.row .n{width:28px;height:28px;border-radius:50%;background:var(--ds-teal);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-weight:600}
+.row strong{display:block}.row span.d{color:var(--ds-ink-2);font-size:15px}
+ol{padding-inline-start:22px;margin:0}li{margin:6px 0}
+.dl{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 18px;border-radius:999px;border:1px solid var(--ds-ink);color:var(--ds-ink);text-decoration:none;font-weight:600}
+.closing{color:var(--ds-ink-2);font-size:14px;margin-top:32px;text-align:center}
+.vx-stage { position: relative; height: 300px; margin: -8px -8px 8px; perspective: 900px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 24px; background: linear-gradient(160deg, #14201d 0%, #1f3a33 55%, #2c5a4e 100%); touch-action: pan-y; }
+.vx-glow { position: absolute; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(115,168,154,.55), transparent 65%); animation: vx-pulse 4s ease-in-out infinite; }
+.vx-scene { position: relative; width: 120px; height: 220px; transform-style: preserve-3d; transform: rotateX(var(--vx-rx, 0deg)) rotateY(var(--vx-ry, 0deg)); transition: transform .15s ease-out; }
+.vx-stage:not(.is-tilting) .vx-scene { animation: vx-spin 14s linear infinite; transition: none; }
+.vx-phone { position: absolute; inset: 0; transform-style: preserve-3d; animation: vx-float 5s ease-in-out infinite; }
+.vx-face { position: absolute; backface-visibility: hidden; }
+.vx-front { inset: 0; transform: translateZ(9px); border-radius: 22px; background: linear-gradient(180deg, #0f1715, #1b2b27); border: 3px solid #e8e4e1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 0 40px rgba(115,168,154,.5); }
+.vx-back { inset: 0; transform: rotateY(180deg) translateZ(9px); border-radius: 22px; background: linear-gradient(180deg, #d9d4d0, #aaa49f); }
+.vx-side { top: 8px; bottom: 8px; width: 18px; background: #cfcac6; left: 51px; }
+.vx-sl { transform: rotateY(-90deg) translateZ(60px); }
+.vx-sr { transform: rotateY(90deg) translateZ(60px); }
+.vx-notch { position: absolute; top: 8px; width: 34px; height: 6px; border-radius: 4px; background: #333; }
+.vx-logo { width: 56px; height: 56px; border-radius: 16px; background: #73a89a; color: #0f1715; font: 700 32px/56px sans-serif; text-align: center; }
+.vx-bars { display: flex; flex-direction: column; gap: 6px; width: 70px; }
+.vx-bars i { display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.25); }
+.vx-bars i:nth-child(1) { width: 100%; background: #73a89a; animation: vx-load 2.4s ease-in-out infinite; }
+.vx-bars i:nth-child(2) { width: 70%; }
+.vx-bars i:nth-child(3) { width: 45%; }
+.vx-pill { color: #fff; font: 600 13px sans-serif; letter-spacing: .04em; }
+.vx-cube { position: absolute; width: 30px; height: 30px; transform-style: preserve-3d; }
+.vx-cube b { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.7); background: rgba(115,168,154,.25); }
+.vx-cube b:nth-child(1) { transform: translateZ(15px); }
+.vx-cube b:nth-child(2) { transform: rotateY(180deg) translateZ(15px); }
+.vx-cube b:nth-child(3) { transform: rotateY(90deg) translateZ(15px); }
+.vx-cube b:nth-child(4) { transform: rotateY(-90deg) translateZ(15px); }
+.vx-cube b:nth-child(5) { transform: rotateX(90deg) translateZ(15px); }
+.vx-cube b:nth-child(6) { transform: rotateX(-90deg) translateZ(15px); }
+.vx-c1 { top: 10px; left: -90px; animation: vx-tumble 7s linear infinite, vx-bob 4s ease-in-out infinite; }
+.vx-c2 { bottom: 20px; right: -95px; width: 22px; height: 22px; animation: vx-tumble 9s linear infinite reverse, vx-bob 5s ease-in-out infinite; }
+.vx-c3 { top: 90px; left: 170px; width: 16px; height: 16px; animation: vx-tumble 5s linear infinite, vx-bob 3s ease-in-out infinite; }
+.vx-ring { position: absolute; left: -50px; top: 70px; width: 220px; height: 220px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); transform: rotateX(75deg) translateZ(-30px); animation: vx-ringspin 8s linear infinite; }
+@keyframes vx-spin { from { transform: rotateX(-8deg) rotateY(0deg); } to { transform: rotateX(-8deg) rotateY(360deg); } }
+@keyframes vx-float { 0%,100% { transform: translateY(-6px); } 50% { transform: translateY(8px); } }
+@keyframes vx-tumble { from { transform: rotateX(0) rotateY(0); } to { transform: rotateX(360deg) rotateY(360deg); } }
+@keyframes vx-bob { 0%,100% { margin-top: 0; } 50% { margin-top: -14px; } }
+@keyframes vx-pulse { 0%,100% { transform: scale(.9); opacity: .7; } 50% { transform: scale(1.1); opacity: 1; } }
+@keyframes vx-load { 0% { transform: scaleX(.2); transform-origin: right; } 100% { transform: scaleX(1); transform-origin: right; } }
+@keyframes vx-ringspin { from { transform: rotateX(75deg) rotateZ(0); } to { transform: rotateX(75deg) rotateZ(360deg); } }
+.vx-cta { display: flex; justify-content: center; margin: 8px 0 20px; }
+.vx-big { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 36px; border-radius: 999px; background: var(--ds-ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; transition: transform .2s, box-shadow .2s; box-shadow: 0 6px 0 var(--ds-teal); }
+.vx-big:hover { transform: translateY(-2px) scale(1.03); }
+.vx-big:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ds-teal); }
+.vx-parts { display: grid; gap: 12px; margin-top: 12px; }
+.vx-part { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--ds-hairline); border-radius: 12px; transition: transform .25s, box-shadow .25s; transform-style: preserve-3d; }
+.vx-part:hover { transform: perspective(600px) rotateX(4deg) translateY(-3px); box-shadow: 0 10px 24px rgba(37,31,33,.12); }
+.vx-pn { width: 32px; height: 32px; border-radius: 50%; background: var(--ds-teal); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; flex: none; }
+.vx-pt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.vx-pt small { color: var(--ds-ink-2); }
+@media (prefers-reduced-motion: reduce) { .vx-stage *, .vx-stage { animation: none !important; } }
+
+</style>
+</head>
+<body>
+<main>
+<div class="vx-stage" id="stage" aria-hidden="true">
+<div class="vx-glow"></div>
+<div class="vx-scene">
+<div class="vx-phone">
+<div class="vx-face vx-front"><div class="vx-notch"></div><div class="vx-logo">V</div><div class="vx-bars"><i></i><i></i><i></i></div><div class="vx-pill">Vexdrop</div></div>
+<div class="vx-face vx-back"></div><div class="vx-face vx-side vx-sl"></div><div class="vx-face vx-side vx-sr"></div>
+</div>
+<div class="vx-cube vx-c1"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="vx-cube vx-c2"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="vx-cube vx-c3"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="vx-ring"></div>
+</div></div>
+<h1>Vexdrop، حمّل ما تحب بضغطة</h1>
+<p class="fact">الإصدار 18 لأندرويد</p>
+<p class="intro">تطبيق خفيف لتحميل الفيديوهات وحفظها على هاتفك، مجاني.</p>
+<div class="vx-cta"><a class="vx-big" id="apk1" href="https://github.com/ayman5346755-debug/vexdrop/releases/download/v18/Vexdrop-v18.apk">حمّل التطبيق</a></div>
+<h2>ما الجديد</h2>
+<div class="row"><span class="n">1</span><div><strong>تحميل قوائم التشغيل كاملة</strong><span class="d">اضغط مرة واحدة وحمّل القائمة كلها بالجودة التي تختارها.</span></div></div>
+<div class="row"><span class="n">2</span><div><strong>تحويل الفيديو إلى MP3</strong><span class="d">زر واحد على أي فيديو محمّل يحوّله إلى ملف صوتي داخل التطبيق.</span></div></div>
+<div class="row"><span class="n">3</span><div><strong>تحميل في الخلفية</strong><span class="d">إشعار بالتقدم، وإيقاف مؤقت واستكمال، ويكمل بعد عودة الإنترنت.</span></div></div>
+<div class="row"><span class="n">4</span><div><strong>وضع ليلي</strong><span class="d">ألوان مريحة للعين من الإعدادات.</span></div></div>
+<h2>التحميل</h2>
+<div class="vx-part"><span class="vx-pn">V</span><span class="vx-pt"><strong>Vexdrop-v18.apk</strong><small>54 ميجابايت</small></span><a class="dl" id="apk2" href="https://github.com/ayman5346755-debug/vexdrop/releases/download/v18/Vexdrop-v18.apk">تحميل</a></div>
+<h2>طريقة التثبيت</h2>
+<ol><li>اضغط زر التحميل وانتظر انتهاء تنزيل الملف.</li><li>افتح الملف المحمّل، وإذا طلب الهاتف السماح بالتثبيت من هذا المصدر فوافق.</li><li>اضغط تثبيت، وبعدها افتح التطبيق.</li></ol>
+<p class="closing">الإصدار 18 لأندرويد. التطبيق لم يُجرَّب بعد على أجهزة كثيرة.</p>
+</main>
+<script>
+(function(){var el=document.getElementById('stage');
+el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--vx-ry',x*40+'deg');el.style.setProperty('--vx-rx',-y*30+'deg');el.classList.add('is-tilting')});
+el.addEventListener('pointerleave',function(){el.classList.remove('is-tilting')});})();
+</script>
+</body></html>
