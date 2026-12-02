@@ -74,6 +74,18 @@ ol{padding-inline-start:22px;margin:0}li{margin:6px 0}
 .vx-pt small { color: var(--ds-ink-2); }
 @media (prefers-reduced-motion: reduce) { .vx-stage *, .vx-stage { animation: none !important; } }
 
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 4px}
+.app{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 10px;border-radius:16px;border:1px solid var(--ds-hairline);background:#fff}
+.app b{font-size:16px}.app small{color:var(--ds-ink-2);font-size:13px}
+.app .ic{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font:700 28px/1 sans-serif;color:#0f1715;background:#73a89a}
+.app.vexa{border-color:var(--ds-teal)}
+.app.neon{background:#0a0614;border-color:#2a1b4d;color:#fff;box-shadow:0 0 22px rgba(0,229,255,.25),0 0 44px rgba(255,43,214,.18);overflow:hidden}
+.app.neon small{color:#b9a9e0}
+.app.neon .ic{color:#fff;background:linear-gradient(135deg,#00e5ff,#ff2bd6);text-shadow:0 0 10px #fff;box-shadow:0 0 18px #00e5ff,0 0 30px rgba(255,43,214,.6);animation:nn 2.6s ease-in-out infinite}
+.app.neon b{text-shadow:0 0 8px #00e5ff,0 0 16px rgba(255,43,214,.7)}
+.soon{display:inline-block;margin-top:4px;padding:3px 12px;border-radius:999px;border:1px solid #00e5ff;color:#00e5ff;font-size:12px;font-weight:600;box-shadow:0 0 10px rgba(0,229,255,.5)}
+@keyframes nn{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+@media (prefers-reduced-motion: reduce){.app.neon .ic{animation:none}}
 </style>
 </head>
 <body>
@@ -93,6 +105,10 @@ ol{padding-inline-start:22px;margin:0}li{margin:6px 0}
 <h1>Vexdrop، حمّل ما تحب بضغطة</h1>
 <p class="fact">الإصدار 24.6 لأندرويد</p>
 <p class="intro">تطبيق خفيف لتحميل الفيديوهات وحفظها على هاتفك، مجاني.</p>
+<div class="apps">
+<div class="app vexa"><span class="ic">V</span><b>Vexdrop</b><small>تحميل الفيديوهات</small><span class="dl">متاح الآن</span></div>
+<div class="app neon"><span class="ic">N</span><b>Neon Player</b><small>مشغّل فيديو بتصميم نيون</small><span class="soon">قريباً</span></div>
+</div>
 <div class="vx-cta"><a class="vx-big" id="apk1" href="https://github.com/ayman5346755-debug/vexdrop/releases/latest/download/Vexdrop.apk">حمّل التطبيق</a></div>
 <h2>ما الجديد</h2>
 <div class="row"><span class="n">1</span><div><strong>تحميل قوائم التشغيل كاملة</strong><span class="d">اضغط مرة واحدة وحمّل القائمة كلها بالجودة التي تختارها.</span></div></div>
